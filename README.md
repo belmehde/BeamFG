@@ -10,7 +10,7 @@
 | Configuration | Status |
 | --- | --- |
 | BeamNG.drive 0.41, GTX 1070, DX12 Borderless, SDR | Tested working |
-| Other GeForce GPUs including RTX 3050 Ti Laptop, Radeon and Intel Arc | Untested in this fork |
+| Other GeForce GPUs including Nvidia, Radeon and Intel Arc | Untested in this fork |
 | Vulkan, HDR, DLSS and XeSS upscaling | Outside this build |
 
 The HUD code expects an RGBA8 render target and a particular render order. Game updates and other graphics mods may change that order. Frame generation cannot fix slow physics or reduce simulation latency.
