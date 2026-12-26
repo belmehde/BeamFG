@@ -2,9 +2,9 @@ name: Build BeamFG beta
 on:
   workflow_dispatch:
   push:
-    branches: [beamfg]
+    branches: [beamfg-main]
   pull_request:
-    branches: [beamfg]
+    branches: [beamfg-main]
 permissions:
   contents: read
 jobs:

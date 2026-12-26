@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
+  <title id="title">BeamFG</title>
+  <desc id="desc">Native frame generation for BeamNG.drive. DirectX 12, FSR 3.1, 2x frame generation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#171b24"/><stop offset="1" stop-color="#0b1018"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ffb365"/><stop offset="1" stop-color="#f27826"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1198" height="338" rx="26" fill="url(#bg)" stroke="#333c4b" stroke-width="2"/>
+  <g fill="none" stroke="#516278" stroke-width="2" opacity=".22">
+    <path d="M820 25L1140 25 970 315 650 315Z"/><path d="M893 25L1213 25 1043 315 723 315Z"/>
+    <path d="M966 25L1286 25 1116 315 796 315Z"/>
+  </g>
+  <g transform="translate(78 92)">
+    <rect x="0" y="0" width="83" height="83" rx="15" fill="#222c3a" stroke="#506179" stroke-width="2"/>
+    <rect x="26" y="21" width="83" height="83" rx="15" fill="#243040" stroke="#8090a4" stroke-width="2"/>
+    <rect x="52" y="42" width="83" height="83" rx="15" fill="#f28c38"/>
+    <path d="M70 87H112M98 73L112 87 98 101" stroke="#111720" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <text x="260" y="157" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="92" letter-spacing="-3" fill="#f6f8fa">BEAM<tspan fill="url(#accent)">FG</tspan></text>
+  <text x="266" y="201" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#c6d0dc">Native frame generation for BeamNG.drive</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" letter-spacing="1">
+    <rect x="266" y="232" width="120" height="36" rx="18" fill="#263346"/><text x="326" y="255" fill="#cbd8e8" text-anchor="middle">FSR 3.1</text>
+    <rect x="398" y="232" width="154" height="36" rx="18" fill="#263346"/><text x="475" y="255" fill="#cbd8e8" text-anchor="middle">DIRECTX 12</text>
+    <rect x="564" y="232" width="184" height="36" rx="18" fill="#3b291e"/><text x="656" y="255" fill="#ffc48d" text-anchor="middle">2× FRAME GEN</text>
+  </g>
+  <rect x="266" y="290" width="480" height="3" rx="1.5" fill="#f28c38" opacity=".65"/>
+</svg>

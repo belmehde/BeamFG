@@ -1,9 +1,37 @@
-# BeamFG
+<div align="center">
 
-**FSR 3.1 frame generation inside BeamNG.drive’s Graphics menu.** This unofficial fork of [FrameGenNG by ragnarok179](https://github.com/ragnarok179/FrameGenNG) brings 2× frame generation and an optional FPS counter to the game's regular FSR 3 upscaler on DirectX 12. No external settings overlay is required.
+<img src="docs/assets/beamfg-banner.svg" alt="BeamFG — Native frame generation for BeamNG.drive" width="840">
 
-**v1.0.0-beta · Windows x64**  
-[Download](https://github.com/belmehde/BeamFG/releases) · [Install](#install-and-use) · [Build](#build-from-source) · [Compatibility](#compatibility) · [Changes](CHANGELOG.md)
+[![Build status](https://github.com/belmehde/BeamFG/actions/workflows/beamfg.yml/badge.svg?branch=beamfg-main)](https://github.com/belmehde/BeamFG/actions/workflows/beamfg.yml)
+[![Release](https://img.shields.io/github/v/release/belmehde/BeamFG?include_prereleases&label=release&color=f28c38)](https://github.com/belmehde/BeamFG/releases)
+[![Downloads](https://img.shields.io/github/downloads/belmehde/BeamFG/total?color=238636)](https://github.com/belmehde/BeamFG/releases)
+[![License](https://img.shields.io/badge/license-GPLv3%2B-4479a1)](LICENSE)
+[![Renderer](https://img.shields.io/badge/renderer-DirectX%2012-4479a1)](#compatibility)
+
+**Native FSR 3.1 frame generation. No external configuration overlay.**
+
+[![Download BeamFG](https://img.shields.io/badge/Download-BeamFG%20beta-f28c38?style=for-the-badge)](https://github.com/belmehde/BeamFG/releases)
+
+[Installation](#install-and-use) · [Compatibility](#compatibility) · [Report a bug](https://github.com/belmehde/BeamFG/issues/new/choose) · [Build from source](#build-from-source) · [Changelog](CHANGELOG.md)
+
+</div>
+
+---
+
+## About BeamFG
+
+BeamFG is an independent fork of [FrameGenNG by ragnarok179](https://github.com/ragnarok179/FrameGenNG) that integrates AMD FSR 3.1 frame generation with the regular FSR 3 upscaler in BeamNG.drive on DirectX 12.
+
+### Features
+
+- **2× frame generation** — toggle interpolation directly in the game's Graphics menu.
+- **HUD separation** — dedicated scene capture and UI composition for the DirectX 12 path.
+- **Independent FPS counter** — optional BASE / GEN display with no external settings overlay.
+- **Reversible installation** — installer and uninstaller with backups of recognized previous files.
+- **Verified builds** — pinned runtime hashes and automated package generation.
+
+> [!IMPORTANT]
+> The public beta is experimental and tested on a GTX 1070 with DirectX 12, borderless mode and SDR. Vulkan, HDR, DLSS and XeSS are not supported in this release. Other GPUs are awaiting compatibility reports.
 
 ## Compatibility
 
@@ -12,11 +40,11 @@
 | BeamNG.drive 0.41, GTX 1070, DX12 Borderless, SDR | Tested working |
 | Other GPUs (Nvidia, Radeon, and Intel Arc) | Untested in this fork |
 | HDR, DLSS and XeSS upscaling | Outside this build |
-| Vulkan | In development |
+| Vulkan | Unsupported in public beta; in development |
 
 ## Install and use
 
-Use the **BeamFG-v1.0.0-beta.zip**. GitHub's automatic source download and the archived upstream FrameGenNG manager are not BeamFG installers. If no packaged build is available, follow the build instructions below.
+Download the **[BeamFG-v1.0.0-beta.zip](https://github.com/belmehde/BeamFG/releases/download/v1.0.0-beta/BeamFG-v1.0.0-beta.zip)** from the release assets. GitHub's automatic source download and the archived upstream FrameGenNG manager are not BeamFG installers. If no packaged build is available, follow the build instructions below.
 
 1. Run BeamNG once in DirectX 12 with the default user directory. Close the game and launcher.
 2. Extract the `FrameGenNG-OptiFG` folder into the game directory next to `Bin64`. Run `Install.cmd` inside the extracted folder. Don't delete the folder.
