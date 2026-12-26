@@ -13,8 +13,6 @@
 | Other GeForce GPUs including Nvidia, Radeon and Intel Arc | Untested in this fork |
 | Vulkan, HDR, DLSS and XeSS upscaling | Outside this build |
 
-The HUD code expects an RGBA8 render target and a particular render order. Game updates and other graphics mods may change that order. Frame generation cannot fix slow physics or reduce simulation latency.
-
 ## Install and use
 
 Use the **BeamFG-v1.0.0-beta.zip**. GitHub's automatic source download and the original FrameGenNG manager at the repository root are not BeamFG installers. If no packaged build is available, follow the build instructions below.
