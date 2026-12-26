@@ -11,7 +11,8 @@
 | --- | --- |
 | BeamNG.drive 0.41, GTX 1070, DX12 Borderless, SDR | Tested working |
 | Other GPUs (Nvidia, Radeon, and Intel Arc) | Untested in this fork |
-| Vulkan, HDR, DLSS and XeSS upscaling | Outside this build |
+| HDR, DLSS and XeSS upscaling | Outside this build |
+| Vulkan | Not yet |
 
 ## Install and use
 
