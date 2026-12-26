@@ -17,7 +17,7 @@ The HUD code expects an RGBA8 render target and a particular render order. Game 
 
 ## Install and use
 
-Use the generated **BeamFG-v1.0.0-beta.zip**. GitHub's automatic source download and the original FrameGenNG manager at the repository root are not BeamFG installers. If no packaged build is available, follow the build instructions below.
+Use the **BeamFG-v1.0.0-beta.zip**. GitHub's automatic source download and the original FrameGenNG manager at the repository root are not BeamFG installers. If no packaged build is available, follow the build instructions below.
 
 1. Run BeamNG once in DirectX 12 with the default user directory. Close the game and launcher.
 2. Extract the complete `FrameGenNG-OptiFG` folder into the game directory next to `Bin64`. Run `Install.cmd` inside the extracted folder. Keep it for removal.
