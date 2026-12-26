@@ -19,7 +19,7 @@ Use the **BeamFG-v1.0.0-beta.zip**. GitHub's automatic source download and the o
 
 1. Run BeamNG once in DirectX 12 with the default user directory. Close the game and launcher.
 2. Extract the `FrameGenNG-OptiFG` folder into the game directory next to `Bin64`. Run `Install.cmd` inside the extracted folder. Don't delete the folder.
-3. Under **Options → Graphics**, select **FSR 3**, then **Frame Generation → 2x**. Select **Off** to stop frame gen.
+3. Under **Options → Graphics**, select **FSR 3**, then **Frame Generation → 2x**. Select **Off** to disable frame gen.
 4. Enable **Frame Gen FPS Counter** if desired. At 60 real and 60 additional generated callbacks per second the panel reads `BASE 60   GEN 120`. GEN is the combined callback rate. It does not measure monitor scanout. With FG off it reads zero.
 
 The installer preserves the internal FrameGenNG names for upgrades. It archives recognized older files under OptiFG-backups in the game and user directories, including changes inside the dedicated mod directory. Back up personal modifications first. Do not mix DXGI wrappers. To remove BeamFG, close the game and run `Uninstall.cmd`. Previous versions stay archived.
