@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/beamfg-banner.svg" alt="BeamFG — Native frame generation for BeamNG.drive" width="840">
+<h1>BeamFG</h1>
+
+<p>Native frame generation for BeamNG.drive</p>
 
 [![Build status](https://github.com/belmehde/BeamFG/actions/workflows/beamfg.yml/badge.svg?branch=beamfg-main)](https://github.com/belmehde/BeamFG/actions/workflows/beamfg.yml)
 [![Release](https://img.shields.io/github/v/release/belmehde/BeamFG?include_prereleases&label=release&color=f28c38)](https://github.com/belmehde/BeamFG/releases)
