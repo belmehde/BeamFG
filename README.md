@@ -2,7 +2,7 @@
 
 **FSR 3.1 frame generation inside BeamNG.drive’s Graphics menu.** This unofficial fork of [FrameGenNG by ragnarok179](https://github.com/ragnarok179/FrameGenNG) brings 2× frame generation and an optional FPS counter to the game's regular FSR 3 upscaler on DirectX 12. No external settings overlay is required.
 
-**v1.0.0-beta · Fix14 · Windows x64**  
+**v1.0.0-beta · Windows x64**  
 [Build](#build-from-source) · [Install](#install-and-use) · [Compatibility](#compatibility) · [Changes](CHANGELOG.md)
 
 ## Compatibility
