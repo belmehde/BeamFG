@@ -15,3 +15,7 @@
 *.dll binary
 *.zip binary
 
+
+/optifg/payload/** -text
+/optifg/*.cmd -text
+/optifg/*.ps1 -text

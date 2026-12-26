@@ -1,0 +1,38 @@
+{
+  "version": "0.40",
+  "label": "Frame Gen FPS Counter",
+  "tooltip": "BASE shows real FPS. GEN shows real plus generated FPS at the FSR presentation callback, or zero with FG off. Updates twice a second.",
+  "setting": "FrameGenNGOptiFPS",
+  "interactive": true,
+  "condition_always_off": false,
+  "condition_not_shipping": false,
+  "condition_simplemenu": "",
+  "condition_visible": "FrameGenNGDirectX12",
+  "condition_enabled": "FrameGenNGDirectX12",
+  "itemType": "options",
+  "component": "BngSmartSelect",
+  "separateLabel": true,
+  "manualApply": false,
+  "manualLua": "",
+  "optionsSource": "",
+  "options": [
+    {
+      "value": 1,
+      "label": "Off"
+    },
+    {
+      "value": 2,
+      "label": "On"
+    }
+  ],
+  "lua": "",
+  "basic_interaction": false,
+  "search": [
+    "label",
+    "caption",
+    "tooltip",
+    "setting",
+    "optionsSource",
+    "options"
+  ]
+}

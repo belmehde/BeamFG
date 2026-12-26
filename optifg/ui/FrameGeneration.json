@@ -1,0 +1,25 @@
+{
+  "version": "0.40",
+  "label": "Frame Generation",
+  "tooltip": "FSR 3.1 on DirectX 12. Select FSR 3 to enable 2x. Experimental on GTX cards.",
+  "setting": "FrameGenNGOptiFG",
+  "interactive": true,
+  "condition_always_off": false,
+  "condition_not_shipping": false,
+  "condition_simplemenu": "",
+  "condition_visible": "FrameGenNGDirectX12",
+  "condition_enabled": "FrameGenNGNativeFSR3",
+  "itemType": "options",
+  "component": "BngSmartSelect",
+  "separateLabel": true,
+  "manualApply": false,
+  "manualLua": "",
+  "optionsSource": "",
+  "options": [
+    {"value": 1, "label": "Off"},
+    {"value": 2, "label": "2x"}
+  ],
+  "lua": "",
+  "basic_interaction": false,
+  "search": ["label", "caption", "tooltip", "setting", "optionsSource", "options"]
+}

@@ -1,0 +1,8 @@
+{
+  "Bin64/OptiScaler.ini": "a7720f63a7f69f1a5186f2a52bb2cb35e22b93e50f8485d57545701c69e0f660",
+  "Bin64/dxgi.dll": "83df215ac4806273487f73ceb14ab36d4c3e5659e9e97edf4c148301d760914a",
+  "user-mod/lua/ge/extensions/frameGenNGLifecycle.lua": "dd9fed3a27d40543a105368c1734d13ffb3bb7a7a4eb97a23d9ee86fc0c022b1",
+  "user-mod/scripts/frameGenNG/modScript.lua": "76fabfeae2fea96920b7d41c709a88571cd09b4f23021cdf8874cf1fe203ce13",
+  "Bin64/FrameGenNG/amd_fidelityfx_framegeneration_dx12.dll": "e6843252f58b0341a0d80f6a20bc0d840643ee95bc48c22cac08745344577bb6",
+  "Bin64/FrameGenNG/amd_fidelityfx_loader_dx12.dll": "e2191d3c0828be45eb8affd4e3ec0378f2293adc345b772a7170edcf3b021ecb"
+}

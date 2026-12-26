@@ -1,72 +1,51 @@
-# FrameGenNG
+# BeamFG
 
-FrameGenNG adds Frame Generation to **Options → Graphics** in BeamNG.drive. It uses the upscaler you select in the game and supports SDR and HDR on DirectX 12.
+**FSR 3.1 frame generation inside BeamNG.drive’s Graphics menu.** This unofficial fork of [FrameGenNG by ragnarok179](https://github.com/ragnarok179/FrameGenNG) brings 2× frame generation and an optional FPS counter to the game's regular FSR 3 upscaler on DirectX 12. No external settings overlay is required.
 
-| BeamNG upscaler | Frame Generation | Multiplier | Hardware |
-| --- | --- | --- | --- |
-| DLSS | NVIDIA DLSS-G | 2×, 3×, 4× | GeForce RTX 20–50 series and corresponding professional RTX models |
-| XeSS | Intel XeSS-FG | 2× | GPUs and drivers that support XeSS-FG |
+**v1.0.0-beta · Fix14 · Windows x64**  
+[Build](#build-from-source) · [Install](#install-and-use) · [Compatibility](#compatibility) · [Changes](CHANGELOG.md)
 
-RTX 20 and 30 series use a compatibility layer. Start with **2×**, especially on RTX 40 series, where higher multipliers may cause uneven frame pacing. XeSS upscaling alone does not guarantee XeSS-FG support.
+## Compatibility
 
-## Requirements
+| Configuration | Status |
+| --- | --- |
+| BeamNG.drive 0.41, GTX 1070, DX12 Borderless, SDR | One player reported working 2× motion and clean HUD with Fix14 |
+| Other GeForce GPUs including RTX 3050 Ti Laptop, Radeon and Intel Arc | Untested in this fork |
+| Vulkan, HDR, DLSS and XeSS upscaling | Outside this build |
 
-- Windows 10 version 2004 or later, or Windows 11 (64-bit)
-- BeamNG.drive running in DirectX 12
-- An up-to-date GPU driver and enough free VRAM
-- Hardware-accelerated GPU scheduling enabled for DLSS-G
+The HUD code expects an RGBA8 render target and a particular render order. Game updates and other graphics mods may change that order. Frame generation cannot fix slow physics or reduce simulation latency.
 
-## Using Frame Generation
+## Install and use
 
-Frame Generation inserts images between frames rendered by the game. With 2×, 60 FPS can reach 120 displayed FPS. With 3×, 30 FPS can reach 90. A low base rate still feels sluggish, even at 4×.
+Use the generated **BeamFG-v1.0.0-beta.zip**. GitHub's automatic source download and the original FrameGenNG manager at the repository root are not BeamFG installers. If no packaged build is available, follow the build instructions below.
 
-In **Options → Graphics**, select **DLSS** or **XeSS**. **Restart BeamNG when switching between them.** Enable **Frame Generation** below the upscaling settings. It starts disabled on a fresh install and remembers your choice between launches.
+1. Run BeamNG once in DirectX 12 with the default user directory. Close the game and launcher.
+2. Extract the complete `FrameGenNG-OptiFG` folder into the game directory next to `Bin64`. Run `Install.cmd` inside the extracted folder. Keep it for removal.
+3. Launch with mods enabled. Under **Options → Graphics**, select **FSR 3**, then **Frame Generation → 2x**. Select **Off** to stop interpolation.
+4. Enable **Frame Gen FPS Counter** if desired. At 60 real and 60 additional generated callbacks per second the panel reads `BASE 60   GEN 120`. GEN is the combined callback rate. It does not measure monitor scanout. With FG off it reads zero.
 
-BeamNG's FPS counter shows the base frame rate. On NVIDIA GPUs, press **Alt+R** to check displayed FPS and GPU usage in the NVIDIA App overlay. For steadier performance, cap your base FPS to keep GPU usage around 80–90%.
+The installer preserves the internal FrameGenNG names for upgrades. It archives recognized older files under OptiFG-backups in the game and user directories, including changes inside the dedicated mod directory. Back up personal modifications first. Do not mix DXGI wrappers. To remove BeamFG, close the game and run `Uninstall.cmd`. Previous versions stay archived.
 
-I still recommend a baseline of at least 30 fps while playing. The higher your base frame rate, the better the quality of the frame generation will be. If you are using a steering wheel, it is preferable to have at least 60 fps (as recommended by BeamNG), because the game does not calculate force feedback based on the generated frames—only on the base frames.
+## Build from source
 
-## Quick installation
+Use a fresh checkout of this branch on Linux x86-64 with Python 3.10+, GNU binutils and venv. Run from the repository root.
 
-1. Close BeamNG.drive.
-2. Extract the `FrameGenNG` folder directly into the BeamNG root folder. (You can find it through Steam: Library → Right-click BeamNG.drive → Manage → Browse local files.)
-3. Open `FrameGenNG Manager.vbs`.
-4. Select **Install**.
-5. Start BeamNG in **DirectX 12** and open **Options → Graphics**.
-6. Select **DLSS** or **XeSS**, then enable **Frame Generation** below the upscaling settings. Restart BeamNG if you switch between DLSS and XeSS.
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install pefile==2024.8.26 ziglang==0.13.0
+.venv/bin/python optifg/build.py .
+```
 
-BeamNG will warn about `dxgi.dll` and, on RTX 20/30, `d3d12.dll`. This is expected: these proxy libraries load the FrameGenNG graphics layer. Select **Cancel** in that warning if you do not want BeamNG to show it again.
+The build verifies the original [FrameGenNG 1.07](https://github.com/ragnarok179/FrameGenNG/tree/51900f2dcf075b43e511ae5e065e999f48dc8eb4) payload already in this fork. It compiles the HUD module, links it into a local copy of the exact upstream renderer and checks the result against the Fix14 manifest. The game executable and AMD runtime DLLs are unchanged. Output goes to `dist/`. Move an existing output folder before rebuilding.
 
-Other graphics injectors or wrappers that install their own `dxgi.dll` or `d3d12.dll` next to the BeamNG executable may conflict with FrameGenNG. Remove or disable the other injector before installing FrameGenNG.
+The fork changes live in [optifg](optifg). The original manager, release workflow and root VERSION belong to upstream. Use the BeamFG build script for this variant. The beta package omits the historical Fix4 recovery profile.
 
-The Steam Overlay remains available for Steam Input and Steam Controller support. Other known third-party overlays stay blocked by the Frame Generation renderer for stability.
+## HUD and testing
 
-## Safe removal and recovery
+Fix14 captures the scene three bindings before the learned final render-target binding. It restores that scene for interpolation and uses changed pixels from the composed image for the HUD. A zero-area ImGui draw keeps the UI pass active independently of counter visibility. If this pass is culled or reordered, ghosting or base-rate motion may return.
 
-Close BeamNG and select **Uninstall → Uninstall** in the manager. After removal succeeds, you can delete the `FrameGenNG` folder from the game directory. Leaving it there is harmless.
+To report a problem, compare a steady camera pan with 2x enabled, the counter hidden, and FG off. Include the game build, GPU, driver, display mode and refresh rate. Remove personal paths and account details from attachments.
 
-The manager backs up existing user overrides and creates restore points before major changes. Use **Restore Points** to create a backup or restore a compatible version. Keep `FrameGenNG\backups` in your BeamNG user folder until removal is complete.
+## Credits and licensing
 
-## Diagnostics and repairs
-
-In the event of an issue, the best course of action is to send me the advanced diagnostic report. **If the problem persists, uninstall the mod using its manager** to restore the game files to their original state.
-
-Open **Diagnostics** to check your installation, enable advanced logging, reproduce the issue, close BeamNG and select **Export diagnostic bundle**. Review the ZIP in `FrameGenNG\diagnostics\exports` before sharing it, as logs may contain local paths.
-
-## After a BeamNG update
-
-Close the game and select **Uninstall → Reinstall after BeamNG update**. This rebuilds the interface and HDR integration from the updated game files while keeping your Frame Generation settings.
-
-## Automatic updates
-
-The manager checks for stable releases when it opens. Select **Update to v…** to download, verify and install the update automatically. Open **Details** to see progress.
-
-If BeamNG runs into issues later on, or if frame generation stops working, it is highly likely that you will need to wait for an update to the mod. You could also try performing a fresh installation from the GitHub repository.
-
-If updating fails, select **Uninstall → Uninstall**.
-
-## License and credits
-
-FrameGenNG source code and scripts are Copyright (C) 2026 `ragnarok179` and are released under the [GNU General Public License v3.0 or later](LICENSE). Redistributions and derivative works that include FrameGenNG-authored material must preserve the author attribution and original repository link stated in [NOTICE](NOTICE).
-
-FrameGenNG includes a modified GPLv3 build of [OptiScaler](https://github.com/optiscaler/OptiScaler) and an RTX 20/30 compatibility path based on [dlssg_for_sm86](https://github.com/sdli1995/dlssg_for_sm86) by `sdli1995`, including the RTX 20/SM75 adaptation credited upstream to `Coldwood1026`. NVIDIA, Streamline, NGX, and other bundled third-party components remain under their own terms. See [NOTICE](NOTICE) and [Third-party notices](THIRD_PARTY_NOTICES.md).
+Modified 2026-12-26. FrameGenNG © 2026 [ragnarok179](https://github.com/ragnarok179/FrameGenNG). BeamFG is an independent community modification. See [NOTICE](NOTICE), [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md). FrameGenNG and BeamFG changes are GPL-3.0-or-later. [OptiScaler](https://github.com/optiscaler/OptiScaler) and AMD FidelityFX retain their respective licenses. See [runtime provenance](optifg/RUNTIMES.md) for the actual packaged hashes.
