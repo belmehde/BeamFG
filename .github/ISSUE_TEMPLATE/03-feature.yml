@@ -1,0 +1,51 @@
+name: "Feature request"
+description: "Suggest improvements to BeamFG."
+title: "[Feature]: "
+labels:
+  - "enhancement"
+body:
+  -
+    type: "markdown"
+    attributes:
+      value: "Search existing feature requests before submitting. Vulkan and additional GPU support are ongoing research topics, not guaranteed features."
+  -
+    type: "textarea"
+    id: "problem"
+    attributes:
+      label: "What problem would this solve?"
+      placeholder: "Describe the problem or use case."
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "proposal"
+    attributes:
+      label: "Proposed feature"
+      placeholder: "Explain the desired behavior."
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "alternatives"
+    attributes:
+      label: "Alternatives or workarounds"
+      placeholder: "What have you tried?"
+    validations:
+      required: false
+  -
+    type: "textarea"
+    id: "constraints"
+    attributes:
+      label: "Hardware or renderer constraints"
+      placeholder: "DX12, Vulkan, GPU, performance impact, etc."
+    validations:
+      required: false
+  -
+    type: "checkboxes"
+    id: "checklist"
+    attributes:
+      label: "Before submitting"
+      options:
+        -
+          label: "I searched for duplicate feature requests."
+          required: true

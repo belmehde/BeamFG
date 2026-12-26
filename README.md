@@ -16,7 +16,7 @@
 
 ## Install and use
 
-Use the **BeamFG-v1.0.0-beta.zip**. GitHub's automatic source download and the original FrameGenNG manager at the repository root are not BeamFG installers. If no packaged build is available, follow the build instructions below.
+Use the **BeamFG-v1.0.0-beta.zip**. GitHub's automatic source download and the archived upstream FrameGenNG manager are not BeamFG installers. If no packaged build is available, follow the build instructions below.
 
 1. Run BeamNG once in DirectX 12 with the default user directory. Close the game and launcher.
 2. Extract the `FrameGenNG-OptiFG` folder into the game directory next to `Bin64`. Run `Install.cmd` inside the extracted folder. Don't delete the folder.
@@ -46,6 +46,10 @@ GitHub Actions runs the BeamFG build on changes to the default branch and offers
 v1.0.0-beta captures the scene three bindings before the learned final render-target binding. It restores that scene for interpolation and uses changed pixels from the composed image for the HUD. A zero-area ImGui draw keeps the UI pass active independently of counter visibility. If this pass is culled or reordered, ghosting or base-rate motion may return.
 
 To report a problem, compare a steady camera pan with 2x enabled, the counter hidden, and FG off. Include the game build, GPU, driver, display mode and refresh rate. Remove personal paths and account details from attachments.
+
+## Feedback and bug reports
+
+Use the [issue chooser](https://github.com/belmehde/BeamFG/issues/new/choose) to report bugs, request features or ask for installation help. To share hardware test results, use the [GPU compatibility form](https://github.com/belmehde/BeamFG/issues/new?template=02-compatibility.yml). See the [compatibility tracker](docs/COMPATIBILITY.md) for recorded results.
 
 ## Credits and licensing
 

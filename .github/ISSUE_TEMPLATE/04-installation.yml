@@ -1,0 +1,134 @@
+name: "Installation support"
+description: "Get help with installing, updating or removing BeamFG."
+title: "[Install]: "
+labels:
+  - "question"
+body:
+  -
+    type: "markdown"
+    attributes:
+      value: "Use the ZIP under [Releases](https://github.com/belmehde/BeamFG/releases), not the automatic source archive or archived upstream manager. Close BeamNG and its launcher before installing or uninstalling."
+  -
+    type: "dropdown"
+    id: "operation"
+    attributes:
+      label: "Operation"
+      options:
+        - "Install"
+        - "Update / reinstall"
+        - "Uninstall"
+        - "Game update / repair"
+        - "Other"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "beamfg_version"
+    attributes:
+      label: "BeamFG version or build"
+      description: "Include the release tag or experimental commit SHA, if known."
+      placeholder: "v1.0.0-beta"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "beamng_version"
+    attributes:
+      label: "BeamNG.drive version"
+      description: "Use the full version shown in the game or launcher."
+      placeholder: "0.41.x"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "gpu"
+    attributes:
+      label: "GPU model"
+      description: "Include laptop/desktop and VRAM if known."
+      placeholder: "NVIDIA GTX 1070 8 GB"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "driver"
+    attributes:
+      label: "GPU driver version"
+      description: "Exact driver version if available."
+      placeholder: "e.g. NVIDIA 5xx.xx"
+    validations:
+      required: false
+  -
+    type: "input"
+    id: "windows"
+    attributes:
+      label: "Windows version"
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: false
+  -
+    type: "dropdown"
+    id: "package"
+    attributes:
+      label: "Package used"
+      options:
+        - "BeamFG release ZIP"
+        - "GitHub Actions build"
+        - "Built from source"
+        - "GitHub source ZIP / upstream manager"
+        - "Unknown"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "error"
+    attributes:
+      label: "Error or unexpected behavior"
+      description: "Copy the exact installer message if possible. Do not include personal paths."
+      placeholder: "Paste the error text."
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "steps"
+    attributes:
+      label: "What did you do?"
+      placeholder: "Describe which script you ran and where you extracted the package (redact personal paths)."
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "previous"
+    attributes:
+      label: "Previously installed graphics mod?"
+      options:
+        - "None"
+        - "BeamFG"
+        - "FrameGenNG"
+        - "Other wrapper / injector"
+        - "Unknown"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Screenshots, videos and logs"
+      description: "Drag files into this field. Include relevant beamng.log excerpts or installer output where useful. Remove personal paths, usernames, account details and tokens before uploading."
+      placeholder: "Attach evidence here (optional)."
+    validations:
+      required: false
+  -
+    type: "checkboxes"
+    id: "checklist"
+    attributes:
+      label: "Before submitting"
+      options:
+        -
+          label: "I searched for duplicate reports."
+          required: true
+        -
+          label: "I have removed personal information from any attachments."
+          required: true
+        -
+          label: "I tested without other graphics injectors or conflicting mods, if possible."
+          required: false

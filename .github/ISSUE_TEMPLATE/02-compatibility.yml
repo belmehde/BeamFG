@@ -1,0 +1,210 @@
+name: "GPU compatibility report"
+description: "Report successful or unsuccessful tests on your hardware."
+title: "[Compatibility]: "
+labels:
+  - "help wanted"
+body:
+  -
+    type: "markdown"
+    attributes:
+      value: "Positive and negative results are useful. Test the same map, camera view, resolution and graphics settings for both FG Off and 2x. Do not treat the GEN counter as measured display scanout."
+  -
+    type: "input"
+    id: "beamfg_version"
+    attributes:
+      label: "BeamFG version or build"
+      description: "Include the release tag or experimental commit SHA, if known."
+      placeholder: "v1.0.0-beta"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "beamng_version"
+    attributes:
+      label: "BeamNG.drive version"
+      description: "Use the full version shown in the game or launcher."
+      placeholder: "0.41.x"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "gpu"
+    attributes:
+      label: "GPU model"
+      description: "Include laptop/desktop and VRAM if known."
+      placeholder: "NVIDIA GTX 1070 8 GB"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "driver"
+    attributes:
+      label: "GPU driver version"
+      description: "Exact driver version if available."
+      placeholder: "e.g. NVIDIA 5xx.xx"
+    validations:
+      required: false
+  -
+    type: "input"
+    id: "windows"
+    attributes:
+      label: "Windows version"
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: false
+  -
+    type: "dropdown"
+    id: "renderer"
+    attributes:
+      label: "Rendering API"
+      options:
+        - "DirectX 12"
+        - "Vulkan (unsupported in public beta)"
+        - "Other / unknown"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "upscaler"
+    attributes:
+      label: "Upscaler"
+      description: "FSR 3 (Custom) is not the regular FSR 3 path."
+      options:
+        - "FSR 3"
+        - "FSR 3 (Custom)"
+        - "FSR 4"
+        - "DLSS"
+        - "XeSS"
+        - "Off / TAA"
+        - "Other / unknown"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "fg"
+    attributes:
+      label: "Frame Generation setting"
+      options:
+        - "Off"
+        - "2x"
+        - "Control unavailable"
+        - "Unknown"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "display"
+    attributes:
+      label: "Display mode"
+      options:
+        - "Borderless"
+        - "Fullscreen"
+        - "Windowed"
+        - "Unknown"
+    validations:
+      required: false
+  -
+    type: "dropdown"
+    id: "hdr"
+    attributes:
+      label: "HDR status"
+      options:
+        - "SDR"
+        - "HDR"
+        - "Unknown"
+    validations:
+      required: false
+  -
+    type: "input"
+    id: "resolution"
+    attributes:
+      label: "Resolution and refresh rate"
+      placeholder: "1920x1080 @ 144 Hz"
+    validations:
+      required: false
+  -
+    type: "input"
+    id: "cpu"
+    attributes:
+      label: "CPU model and RAM"
+      placeholder: "e.g. Intel Core i5, 16 GB"
+    validations:
+      required: false
+  -
+    type: "input"
+    id: "map"
+    attributes:
+      label: "Map and test scenario"
+      placeholder: "West Coast USA, steady camera pan"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "result"
+    attributes:
+      label: "Overall result"
+      options:
+        - "Working well"
+        - "Working with artifacts / stutter"
+        - "FG unavailable / no improvement"
+        - "Crash / cannot launch"
+        - "Other"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "fps_off"
+    attributes:
+      label: "FPS with FG Off"
+      description: "Use the same measurement tool and test scene."
+      placeholder: "e.g. 60 FPS"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "fps_on"
+    attributes:
+      label: "FPS with 2x enabled"
+      description: "Include BASE / GEN and external measurement if available. Enter N/A if the game failed."
+      placeholder: "e.g. BASE 55 / GEN 110"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "measurement"
+    attributes:
+      label: "FPS measurement tool"
+      description: "Specify whether the values came from BeamFG, the game or another tool."
+      placeholder: "BeamFG counter / external tool"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "observations"
+    attributes:
+      label: "Visual quality and stability"
+      description: "HUD, foliage, camera pans, latency, crashes, exit behavior, counter on/off."
+      placeholder: "Describe results, including any limitations."
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Screenshots, videos and logs"
+      description: "Drag files into this field. Include relevant beamng.log excerpts or installer output where useful. Remove personal paths, usernames, account details and tokens before uploading."
+      placeholder: "Attach evidence here (optional)."
+    validations:
+      required: false
+  -
+    type: "checkboxes"
+    id: "checklist"
+    attributes:
+      label: "Before submitting"
+      options:
+        -
+          label: "I used comparable graphics settings for my off/on tests, or explained why I could not."
+          required: true
+        -
+          label: "I removed personal information from my attachments."
+          required: true

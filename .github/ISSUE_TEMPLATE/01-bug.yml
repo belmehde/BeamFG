@@ -1,0 +1,230 @@
+name: "Bug report"
+description: "Report crashes, HUD issues, artifacts, FPS or other reproducible bugs."
+title: "[Bug]: "
+labels:
+  - "bug"
+body:
+  -
+    type: "markdown"
+    attributes:
+      value: "Search [existing issues](https://github.com/belmehde/BeamFG/issues) and read the [installation instructions](https://github.com/belmehde/BeamFG#install-and-use). The public beta targets DirectX 12 + regular FSR 3 in SDR. Vulkan, HDR, DLSS and XeSS are not supported in this build. Reports on unsupported configurations are welcome for research, but are not confirmed regressions."
+  -
+    type: "dropdown"
+    id: "category"
+    attributes:
+      label: "Bug category"
+      options:
+        - "HUD ghosting / flickering"
+        - "Graphical artifacts / color issues"
+        - "Frame generation not working"
+        - "FPS counter"
+        - "Performance / stutter"
+        - "Crash / freeze"
+        - "Other"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "beamfg_version"
+    attributes:
+      label: "BeamFG version or build"
+      description: "Include the release tag or experimental commit SHA, if known."
+      placeholder: "v1.0.0-beta"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "beamng_version"
+    attributes:
+      label: "BeamNG.drive version"
+      description: "Use the full version shown in the game or launcher."
+      placeholder: "0.41.x"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "gpu"
+    attributes:
+      label: "GPU model"
+      description: "Include laptop/desktop and VRAM if known."
+      placeholder: "NVIDIA GTX 1070 8 GB"
+    validations:
+      required: true
+  -
+    type: "input"
+    id: "driver"
+    attributes:
+      label: "GPU driver version"
+      description: "Exact driver version if available."
+      placeholder: "e.g. NVIDIA 5xx.xx"
+    validations:
+      required: false
+  -
+    type: "input"
+    id: "windows"
+    attributes:
+      label: "Windows version"
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: false
+  -
+    type: "dropdown"
+    id: "renderer"
+    attributes:
+      label: "Rendering API"
+      options:
+        - "DirectX 12"
+        - "Vulkan (unsupported in public beta)"
+        - "Other / unknown"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "upscaler"
+    attributes:
+      label: "Upscaler"
+      description: "FSR 3 (Custom) is not the regular FSR 3 path."
+      options:
+        - "FSR 3"
+        - "FSR 3 (Custom)"
+        - "FSR 4"
+        - "DLSS"
+        - "XeSS"
+        - "Off / TAA"
+        - "Other / unknown"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "fg"
+    attributes:
+      label: "Frame Generation setting"
+      options:
+        - "Off"
+        - "2x"
+        - "Control unavailable"
+        - "Unknown"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "display"
+    attributes:
+      label: "Display mode"
+      options:
+        - "Borderless"
+        - "Fullscreen"
+        - "Windowed"
+        - "Unknown"
+    validations:
+      required: false
+  -
+    type: "dropdown"
+    id: "hdr"
+    attributes:
+      label: "HDR status"
+      options:
+        - "SDR"
+        - "HDR"
+        - "Unknown"
+    validations:
+      required: false
+  -
+    type: "input"
+    id: "resolution"
+    attributes:
+      label: "Resolution and refresh rate"
+      placeholder: "1920x1080 @ 144 Hz"
+    validations:
+      required: false
+  -
+    type: "textarea"
+    id: "actual"
+    attributes:
+      label: "What happened?"
+      placeholder: "Describe the observed behavior."
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "expected"
+    attributes:
+      label: "Expected behavior"
+      placeholder: "What should happen instead?"
+    validations:
+      required: true
+  -
+    type: "textarea"
+    id: "steps"
+    attributes:
+      label: "Steps to reproduce"
+      description: "Include map, camera movement, settings and whether it happens consistently."
+      placeholder: "1. Launch the game\n2. Select FSR 3\n3. Enable 2x FG\n4. ..."
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "fg_off"
+    attributes:
+      label: "Does the issue disappear with frame generation off?"
+      options:
+        - "Yes"
+        - "No"
+        - "Not tested"
+        - "Not applicable"
+    validations:
+      required: true
+  -
+    type: "dropdown"
+    id: "counter"
+    attributes:
+      label: "Does hiding the Frame Gen FPS Counter change the issue?"
+      options:
+        - "Yes"
+        - "No"
+        - "Not tested"
+        - "Not applicable"
+    validations:
+      required: false
+  -
+    type: "textarea"
+    id: "comparison"
+    attributes:
+      label: "Comparison with BeamFG uninstalled"
+      description: "Use the same location and graphics settings where possible."
+      placeholder: "Does the issue also occur without BeamFG?"
+    validations:
+      required: false
+  -
+    type: "input"
+    id: "fps"
+    attributes:
+      label: "FPS off / on"
+      description: "Separate BASE and GEN readings if available; GEN is a combined callback rate, not measured display scanout."
+      placeholder: "Off: 60; On: BASE 55 / GEN 110"
+    validations:
+      required: false
+  -
+    type: "textarea"
+    id: "evidence"
+    attributes:
+      label: "Screenshots, videos and logs"
+      description: "Drag files into this field. Include relevant beamng.log excerpts or installer output where useful. Remove personal paths, usernames, account details and tokens before uploading."
+      placeholder: "Attach evidence here (optional)."
+    validations:
+      required: false
+  -
+    type: "checkboxes"
+    id: "checklist"
+    attributes:
+      label: "Before submitting"
+      options:
+        -
+          label: "I searched for duplicate reports."
+          required: true
+        -
+          label: "I have removed personal information from any attachments."
+          required: true
+        -
+          label: "I tested without other graphics injectors or conflicting mods, if possible."
+          required: false
