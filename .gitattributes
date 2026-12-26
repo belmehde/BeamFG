@@ -16,6 +16,7 @@
 *.zip binary
 
 
-/optifg/payload/** -text
-/optifg/*.cmd -text
-/optifg/*.ps1 -text
+/payload/** -text
+/installer/*.cmd -text
+/installer/*.ps1 -text
+/upstream/payload/** -text

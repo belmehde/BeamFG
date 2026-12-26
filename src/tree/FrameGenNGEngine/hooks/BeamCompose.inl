@@ -1,4 +1,4 @@
-// Fix14. Included inside beamcef. FrameGenNG 1.07 x64 FidelityFX API ABI.
+// BeamFG v1.0.0-beta. Included inside beamcef. FrameGenNG 1.07 x64 FidelityFX API ABI.
 // No COM calls, allocations or dynamic loading at static initialization.
 using State12=D3D12_RESOURCE_STATES;
 constexpr auto CD=D3D12_RESOURCE_STATE_COPY_DEST;

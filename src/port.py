@@ -1,6 +1,6 @@
 """Reproduce the included x64 FrameGenNG mod from the exact uploaded 1.07 DLL.
 Only reads an offline mod file. Requires Python 3, pefile, ziglang 0.13.0 and GNU binutils for x86-64.
-Usage: python port.py original/FrameGenNG-main/payload/Bin64/dxgi.dll result.dll
+Usage: python port.py upstream/payload/Bin64/dxgi.dll result.dll
 """
 from hashlib import sha256
 from pathlib import Path

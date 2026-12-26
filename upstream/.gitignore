@@ -1,0 +1,12 @@
+/dist/
+/state/
+/.build-cache/
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+dist/
+.venv/
+__pycache__/
+/optifg/**/*.dll

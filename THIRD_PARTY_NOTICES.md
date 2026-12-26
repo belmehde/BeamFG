@@ -1,3 +1,7 @@
+# BeamFG third-party notices
+
+BeamFG uses the modified FrameGenNG renderer and the two AMD DirectX 12 FidelityFX runtime files from the pinned upstream package. See [RUNTIMES.md](RUNTIMES.md) for the actual packaged hashes. Other runtimes described below belong to the archived upstream project; they are not included in the BeamFG beta installer. Upstream attribution and notices are reproduced below unchanged.
+
 # Third-party notices
 
 FrameGenNG combines several independent projects. Their presence does not imply affiliation with or endorsement of FrameGenNG.
