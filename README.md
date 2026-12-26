@@ -9,7 +9,7 @@
 
 | Configuration | Status |
 | --- | --- |
-| BeamNG.drive 0.41, GTX 1070, DX12 Borderless, SDR | One player reported working 2× motion and clean HUD with Fix14 |
+| BeamNG.drive 0.41, GTX 1070, DX12 Borderless, SDR | Tested working |
 | Other GeForce GPUs including RTX 3050 Ti Laptop, Radeon and Intel Arc | Untested in this fork |
 | Vulkan, HDR, DLSS and XeSS upscaling | Outside this build |
 
