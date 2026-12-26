@@ -35,13 +35,13 @@ python3 -m venv .venv
 .venv/bin/python optifg/build.py .
 ```
 
-The build verifies the original [FrameGenNG 1.07](https://github.com/ragnarok179/FrameGenNG/tree/51900f2dcf075b43e511ae5e065e999f48dc8eb4) payload already in this fork. It compiles the HUD module, links it into a local copy of the exact upstream renderer and checks the result against the Fix14 manifest. The game executable and AMD runtime DLLs are unchanged. Output goes to `dist/`. Move an existing output folder before rebuilding.
+The build verifies the original [FrameGenNG 1.07](https://github.com/ragnarok179/FrameGenNG/tree/51900f2dcf075b43e511ae5e065e999f48dc8eb4) payload already in this fork. It compiles the HUD module, links it into a local copy of the exact upstream renderer and checks the result against the v1.0.0-beta manifest. The game executable and AMD runtime DLLs are unchanged. Output goes to `dist/`. Move an existing output folder before rebuilding.
 
-The fork changes live in [optifg](optifg). The original manager, release workflow and root VERSION belong to upstream. Use the BeamFG build script for this variant. The beta package omits the historical Fix4 recovery profile.
+The fork changes live in [optifg](optifg). The original manager, release workflow and root VERSION belong to upstream. Use the BeamFG build script for this variant.
 
 ## HUD and testing
 
-Beta v1.0.0 captures the scene three bindings before the learned final render-target binding. It restores that scene for interpolation and uses changed pixels from the composed image for the HUD. A zero-area ImGui draw keeps the UI pass active independently of counter visibility. If this pass is culled or reordered, ghosting or base-rate motion may return.
+v1.0.0-beta captures the scene three bindings before the learned final render-target binding. It restores that scene for interpolation and uses changed pixels from the composed image for the HUD. A zero-area ImGui draw keeps the UI pass active independently of counter visibility. If this pass is culled or reordered, ghosting or base-rate motion may return.
 
 To report a problem, compare a steady camera pan with 2x enabled, the counter hidden, and FG off. Include the game build, GPU, driver, display mode and refresh rate. Remove personal paths and account details from attachments.
 
